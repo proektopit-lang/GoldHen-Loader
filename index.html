@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>GoldHEN Loader</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="mark">GH</span><span>GoldHEN <b>Loader</b></span></div>
+      <span class="pill">PS4 TOOL</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">PLAYSTATION 4 · WEB LOADER</p>
+      <h1>GoldHEN Loader</h1>
+      <p class="sub">Минималистичный загрузчик и диагностика совместимости.</p>
+      <div class="firmware">
+        <span>ОБНАРУЖЕННАЯ ПРОШИВКА</span>
+        <strong id="firmware">Проверка…</strong>
+      </div>
+      <div class="notice" id="notice" role="status">
+        Это интерфейс-заготовка. Эксплойт пока не подключён.
+      </div>
+      <button id="launch" class="primary" disabled>ЗАПУСТИТЬ GOLDHEN</button>
+      <p class="hint">Кнопка будет активирована только после проверки совместимой цепочки.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Диагностика</h2><span id="state" class="state">ОЖИДАНИЕ</span></div>
+      <div class="checks">
+        <div><span>Браузер PS4</span><b id="browser">Не определён</b></div>
+        <div><span>Прошивка</span><b id="fwcheck">Не проверена</b></div>
+        <div><span>Модуль эксплойта</span><b>Не подключён</b></div>
+        <div><span>GoldHEN payload</span><b>Не подключён</b></div>
+      </div>
+      <button id="diag" class="secondary">ПОВТОРИТЬ ПРОВЕРКУ</button>
+    </section>
+
+    <footer>
+      <span>GoldHEN Loader · независимый интерфейс</span>
+      <span>Только для собственной консоли</span>
+    </footer>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>
