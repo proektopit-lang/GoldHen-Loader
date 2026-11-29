@@ -5,7 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
   <title>GoldHEN 2.4b18.14 Loader · PS4 14.02</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=2.4.18">
+  <style>
+    /* Inlined critical styles to prevent unstyled flash if browser cached old css */
+    .log-box {
+      width: 100%;
+      margin-top: 18px;
+      background: rgba(8, 10, 14, 0.92);
+      border: 1px solid #232733;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(18, 20, 26, 0.8);
+      border-bottom: 1px solid #232733;
+      font-size: 11px;
+    }
+    .log-title {
+      color: #6c7384;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .log-indicator {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      background: #181b22;
+      color: #6c7384;
+    }
+    .log-indicator.running {
+      background: rgba(0, 240, 255, 0.15);
+      color: #00f0ff;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+    .log-indicator.done {
+      background: rgba(0, 229, 153, 0.15);
+      color: #00e599;
+      border: 1px solid rgba(0, 229, 153, 0.3);
+    }
+    .log-indicator.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .log-entries {
+      padding: 10px 14px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 140px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .log-line {
+      color: #9ea4b3;
+      word-break: break-all;
+    }
+    .log-time {
+      color: #6c7384;
+      margin-right: 6px;
+    }
+    .log-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 6px;
+      text-transform: uppercase;
+    }
+    .badge-neutral { background: #1e222d; color: #9ea4b3; }
+    .badge-accent { background: rgba(0, 240, 255, 0.15); color: #00f0ff; }
+    .badge-success { background: rgba(0, 229, 153, 0.18); color: #00e599; }
+    .badge-error { background: rgba(239, 68, 68, 0.18); color: #ef4444; }
+    .log-done { color: #00e599; font-weight: 600; }
+    .text-dim { color: #6c7384; }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -77,7 +162,7 @@
     </footer>
   </div>
 
-  <script src="assets/loader.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/loader.js?v=2.4.18"></script>
+  <script src="assets/app.js?v=2.4.18"></script>
 </body>
 </html>
