@@ -1,0 +1,12 @@
+CACHE MANIFEST
+# GoldHEN 2.4b18.14 Offline Cache for PS4 14.02
+# v1.0.0
+
+CACHE:
+index.html
+assets/style.css
+assets/app.js
+assets/loader.js
+
+NETWORK:
+*

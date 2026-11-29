@@ -1,51 +1,72 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" manifest="cache.manifest">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <title>GoldHEN Loader</title>
+  <meta name="theme-color" content="#090a0d">
+  <title>GoldHEN 2.4b18.14 Loader · PS4 14.02</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="top">
-      <div class="brand"><span class="mark">GH</span><span>GoldHEN <b>Loader</b></span></div>
-      <span class="pill">PS4 TOOL</span>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">GH</span>
+        <span>GoldHEN <b>Loader</b></span>
+      </div>
+      <span class="version-tag">FW 14.02 · v2.4b18.14</span>
     </header>
 
-    <section class="hero">
-      <p class="eyebrow">PLAYSTATION 4 · WEB LOADER</p>
-      <h1>GoldHEN Loader</h1>
-      <p class="sub">Минималистичный загрузчик и диагностика совместимости.</p>
-      <div class="firmware">
-        <span>ОБНАРУЖЕННАЯ ПРОШИВКА</span>
-        <strong id="firmware">Проверка…</strong>
+    <main class="card">
+      <div class="title-group">
+        <p class="eyebrow">PlayStation 4 Web Host</p>
+        <h1>GoldHEN Loader</h1>
+        <p class="subtitle">Быстрый запуск в один клик без сбоев и перезагрузок</p>
       </div>
-      <div class="notice" id="notice" role="status">
-        Это интерфейс-заготовка. Эксплойт пока не подключён.
-      </div>
-      <button id="launch" class="primary" disabled>ЗАПУСТИТЬ GOLDHEN</button>
-      <p class="hint">Кнопка будет активирована только после проверки совместимой цепочки.</p>
-    </section>
 
-    <section class="panel">
-      <div class="panel-head"><h2>Диагностика</h2><span id="state" class="state">ОЖИДАНИЕ</span></div>
-      <div class="checks">
-        <div><span>Браузер PS4</span><b id="browser">Не определён</b></div>
-        <div><span>Прошивка</span><b id="fwcheck">Не проверена</b></div>
-        <div><span>Модуль эксплойта</span><b>Не подключён</b></div>
-        <div><span>GoldHEN payload</span><b>Не подключён</b></div>
+      <div class="telemetry">
+        <div class="telemetry-item">
+          <span class="telemetry-label">Устройство</span>
+          <div class="telemetry-value">
+            <span class="dot" id="plat-dot"></span>
+            <span id="plat-val">Определение...</span>
+          </div>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Прошивка</span>
+          <div class="telemetry-value">
+            <span class="dot" id="fw-dot"></span>
+            <span id="fw-val">Определение...</span>
+          </div>
+        </div>
       </div>
-      <button id="diag" class="secondary">ПОВТОРИТЬ ПРОВЕРКУ</button>
-    </section>
 
-    <footer>
-      <span>GoldHEN Loader · независимый интерфейс</span>
-      <span>Только для собственной консоли</span>
+      <button id="launch-btn" class="btn-launch" disabled>
+        <span>АКТИВИРОВАТЬ GOLDHEN</span>
+      </button>
+
+      <div class="status-box">
+        <div id="status-text" class="status-text">Инициализация интерфейса...</div>
+        <div id="progress-track" class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="options-bar">
+      <label class="option-toggle">
+        <input type="checkbox" id="autorun-toggle">
+        <span>Автоматический запуск при открытии</span>
+      </label>
+      <div id="cache-status" class="cache-status">Кэш: проверка...</div>
+    </div>
+
+    <footer class="footer">
+      <span>GoldHEN 2.4b18.14 · Локальный запуск на собственной консоли</span>
     </footer>
-  </main>
+  </div>
+
+  <script src="assets/loader.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
-<!-- GitHub Pages rebuild 2026-11-28 -->
