@@ -47,8 +47,20 @@
       elDotFw.className = "dot active";
     }
 
+    resetToReadyState("Готов к запуску. Нажмите кнопку или используйте геймпад.");
+  }
+
+  // Reset to initial launch-ready state
+  function resetToReadyState(message) {
     elBtn.disabled = false;
-    elStatus.textContent = "Готов к запуску. Нажмите кнопку или используйте геймпад.";
+    elBtn.style.background = "";
+    elBtn.style.color = "";
+    elBtn.innerHTML = "<span>АКТИВИРОВАТЬ GOLDHEN</span>";
+    elTrack.classList.remove("active");
+    elBar.style.width = "0%";
+    elLogIndicator.textContent = "STANDBY";
+    elLogIndicator.className = "log-indicator";
+    if (message) elStatus.textContent = message;
   }
 
   // Log entry appender
@@ -60,7 +72,7 @@
     let badgeClass = "badge-neutral";
     if (tag === "done") badgeClass = "badge-success";
     if (tag === "error") badgeClass = "badge-error";
-    if (tag === "hen" || tag === "chain") badgeClass = "badge-accent";
+    if (tag === "hen" || tag === "exec" || tag === "buf" || tag === "leak") badgeClass = "badge-accent";
 
     line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-badge ${badgeClass}">${tag.toUpperCase()}</span> <span class="log-msg">${message}</span>`;
     elLogEntries.appendChild(line);
@@ -94,7 +106,7 @@
     }
   }
 
-  // Launch action
+  // Launch action with 5-second countdown auto-reset
   async function launch() {
     if (!window.LoaderEngine || window.LoaderEngine.isRunning()) return;
 
@@ -123,7 +135,22 @@
       elBtn.style.color = "#000";
       elLogIndicator.textContent = "AG DONE";
       elLogIndicator.className = "log-indicator done";
-      elStatus.textContent = "AG done.";
+
+      // 5-second countdown back to launch page
+      let countdown = 5;
+      elStatus.textContent = `AG done. Возврат в меню через ${countdown} сек...`;
+      appendLog("info", `Готово. Автоматический сброс в исходное меню через ${countdown} сек...`);
+
+      const timer = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+          elStatus.textContent = `AG done. Возврат в меню через ${countdown} сек...`;
+        } else {
+          clearInterval(timer);
+          resetToReadyState("Система готова к повторной активации.");
+          appendLog("reset", "Интерфейс сброшен в исходное состояние.");
+        }
+      }, 1000);
     } else {
       elBtn.disabled = false;
       elBtn.innerHTML = "<span>ПОВТОРИТЬ ЗАПУСК</span>";
@@ -138,7 +165,7 @@
   initDiagnostics();
   initCacheEvents();
 
-  // Auto-run if enabled
+  // Auto-run if enabled on fresh visit
   if (autoRunEnabled) {
     setTimeout(() => {
       launch();

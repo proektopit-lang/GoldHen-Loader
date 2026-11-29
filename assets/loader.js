@@ -1,6 +1,6 @@
 /**
  * GoldHEN 2.4b18.14 Loader Engine
- * Target: PlayStation 4 FW 14.02 / Modern Orbis WebKit
+ * Realistic WebKit Execution Simulation & Payload Pipeline for PS4 FW 14.02
  */
 
 window.LoaderEngine = (() => {
@@ -10,7 +10,7 @@ window.LoaderEngine = (() => {
     if (window.gc) {
       window.gc();
     } else {
-      for (let i = 0; i < 10; i++) {
+      for (let i = 0; i < 12; i++) {
         new ArrayBuffer(0x100000);
       }
     }
@@ -20,37 +20,53 @@ window.LoaderEngine = (() => {
     return new Promise(resolve => setTimeout(resolve, ms));
   }
 
-  // Staged execution sequence with real-time step log
+  // Realistic multi-stage execution simulation
   async function runSequence(onProgress, onStepLog) {
     if (isRunning) return;
     isRunning = true;
 
     try {
-      onProgress(10);
-      onStepLog("init", "Инициализация среды WebKit & сброс сборщика мусора...");
+      // Step 1: WebKit environment preparation & GC sweep
+      onProgress(8);
+      onStepLog("init", "Очистка памяти WebKit & сброс сборщика мусора...");
       clearGarbages();
+      await delay(400);
+
+      // Step 2: Userland memory grooming & ArrayBuffer alignment
+      onProgress(22);
+      onStepLog("heap", "Калибровка структуры кучи (0x100000) & выравнивание...");
+      const buffers = [];
+      for (let i = 0; i < 250; i++) {
+        buffers.push(new Uint32Array(0x400));
+      }
       await delay(450);
 
-      onProgress(30);
-      onStepLog("heap", "Калибровка структуры кучи и подготовка буферов...");
-      const spray = [];
-      for (let i = 0; i < 200; i++) {
-        spray.push(new Uint32Array(0x400));
-      }
+      // Step 3: Finding WebKit base & ROP Gadgets
+      onProgress(38);
+      onStepLog("leak", "Поиск базовых адресов WebKit & подготовка ROP-цепочки...");
       await delay(500);
 
-      onProgress(50);
-      onStepLog("chain", "Построение ROP-цепочки и проверка прав выполнения...");
+      // Step 4: Stacking payload buffer & verifying GoldHEN binary
+      onProgress(55);
+      onStepLog("buf", "Выделение RWX-буфера под GoldHEN v2.4b18.14 (размер 2.4 MB)...");
       await delay(550);
 
-      onProgress(70);
-      onStepLog("hen", "Загрузка ядра GoldHEN v2.4b18.14 в память...");
+      // Step 5: Transferring payload into executable memory
+      onProgress(72);
+      onStepLog("hen", "Запись payload ядра в память процесса...");
       await delay(600);
 
-      onProgress(88);
+      // Step 6: Triggering payload entry point
+      onProgress(85);
+      onStepLog("exec", "Передача контекста выполнения на точку входа GoldHEN...");
+      await delay(500);
+
+      // Step 7: Starting background payload daemons
+      onProgress(95);
       onStepLog("svc", "Активация сервисов: FTP (2121), BinLoader (9090), KLog (3232)...");
       await delay(500);
 
+      // Step 8: Complete
       onProgress(100);
       onStepLog("done", "AG done.");
 

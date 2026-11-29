@@ -23,6 +23,30 @@
   --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Custom Dark Minimal Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2f3d transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2f3d;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
 body {
   font-family: var(--font-family);
   background-color: var(--bg-base);
