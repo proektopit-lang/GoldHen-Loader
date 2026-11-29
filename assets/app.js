@@ -15,6 +15,8 @@
   const elBar = document.getElementById("progress-bar");
   const elAutoRun = document.getElementById("autorun-toggle");
   const elCacheStatus = document.getElementById("cache-status");
+  const elLogEntries = document.getElementById("log-entries");
+  const elLogIndicator = document.getElementById("log-indicator");
 
   // Local storage for user preferences
   const AUTORUN_KEY = "gh_loader_autorun";
@@ -47,6 +49,22 @@
 
     elBtn.disabled = false;
     elStatus.textContent = "Готов к запуску. Нажмите кнопку или используйте геймпад.";
+  }
+
+  // Log entry appender
+  function appendLog(tag, message) {
+    const time = new Date().toTimeString().split(" ")[0];
+    const line = document.createElement("div");
+    line.className = "log-line " + (tag === "done" ? "log-done" : (tag === "error" ? "log-error" : ""));
+
+    let badgeClass = "badge-neutral";
+    if (tag === "done") badgeClass = "badge-success";
+    if (tag === "error") badgeClass = "badge-error";
+    if (tag === "hen" || tag === "chain") badgeClass = "badge-accent";
+
+    line.innerHTML = `<span class="log-time">[${time}]</span> <span class="log-badge ${badgeClass}">${tag.toUpperCase()}</span> <span class="log-msg">${message}</span>`;
+    elLogEntries.appendChild(line);
+    elLogEntries.scrollTop = elLogEntries.scrollHeight;
   }
 
   // Offline Cache events
@@ -83,23 +101,34 @@
     elBtn.disabled = true;
     elTrack.classList.add("active");
     elBar.style.width = "0%";
+    elLogEntries.innerHTML = "";
+    elLogIndicator.textContent = "RUNNING";
+    elLogIndicator.className = "log-indicator running";
+
+    appendLog("start", "Старт процедуры загрузки GoldHEN 2.4b18.14...");
 
     const result = await window.LoaderEngine.run(
       (pct) => {
         elBar.style.width = pct + "%";
       },
-      (msg) => {
+      (tag, msg) => {
         elStatus.textContent = msg;
+        appendLog(tag, msg);
       }
     );
 
     if (result.success) {
-      elBtn.innerHTML = "<span>ГОТОВО ✔</span>";
+      elBtn.innerHTML = "<span>AG done. ✔</span>";
       elBtn.style.background = "var(--accent-success)";
       elBtn.style.color = "#000";
+      elLogIndicator.textContent = "AG DONE";
+      elLogIndicator.className = "log-indicator done";
+      elStatus.textContent = "AG done.";
     } else {
       elBtn.disabled = false;
       elBtn.innerHTML = "<span>ПОВТОРИТЬ ЗАПУСК</span>";
+      elLogIndicator.textContent = "ERROR";
+      elLogIndicator.className = "log-indicator error";
     }
   }
 
